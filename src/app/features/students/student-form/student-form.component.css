@@ -1,0 +1,21 @@
+form {
+  background-color: white;
+  padding: 20px;
+  width: 400px;
+}
+
+div {
+  margin-bottom: 15px;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+}
+
+button {
+  padding: 10px 16px;
+  background-color: green;
+  color: white;
+  border: none;
+}

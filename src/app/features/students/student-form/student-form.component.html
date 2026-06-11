@@ -1,0 +1,109 @@
+<h1>Add Student</h1>
+
+<button type="button" (click)="navigateBackToStudentList()">
+  Student List
+</button>
+
+<form
+  [formGroup]="studentForm"
+  (ngSubmit)="onSubmit()"
+>
+
+  <!-- NAME -->
+
+  <div>
+
+    <label>Name</label>
+
+    <input
+      type="text"
+      formControlName="name"
+    >
+
+    <small class="text-danger"
+      *ngIf="
+        studentForm.get('name')?.touched &&
+        studentForm.get('name')?.invalid
+      "
+    >
+      Name is required
+    </small>
+
+  </div>
+
+  <!-- AGE -->
+
+  <div>
+
+    <label>Age</label>
+
+    <input
+      type="number"
+      formControlName="age"
+    >
+
+    <small
+      *ngIf="
+        studentForm.get('age')?.touched &&
+        studentForm.get('age')?.invalid
+      "
+    >
+      Valid age is required
+    </small>
+
+  </div>
+
+  <!-- EMAIL -->
+
+  <div>
+
+    <label>Email</label>
+
+    <input
+      type="email"
+      formControlName="email"
+    >
+
+    <small
+      *ngIf="
+        studentForm.get('email')?.touched &&
+        studentForm.get('email')?.invalid
+      "
+    >
+      Valid email is required
+    </small>
+
+  </div>
+
+  <!-- PHONE -->
+
+  <div>
+
+    <label>Phone Number</label>
+
+    <input
+      type="text"
+      formControlName="phoneNumber"
+    >
+
+    <small
+      *ngIf="
+        studentForm.get('phoneNumber')?.touched &&
+        studentForm.get('phoneNumber')?.invalid
+      "
+    >
+      Phone number must be 10 digits
+    </small>
+
+  </div>
+
+  <!-- BUTTON -->
+
+  <button
+    type="submit"
+    [disabled]="studentForm.invalid"
+  >
+    Save
+  </button>
+
+</form>

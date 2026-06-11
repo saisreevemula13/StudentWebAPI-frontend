@@ -1,0 +1,65 @@
+<div class="student-container">
+
+  <div class="header-section">
+
+    <h1>🎓 Student Dashboard</h1>
+
+    <button
+      class="add-btn"
+      [routerLink]="['/students/add']"
+    >
+      + Add Student
+    </button>
+
+  </div>
+
+  <table>
+
+    <thead>
+
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Email</th>
+        <th>Phone Number</th>
+        <th>Actions</th>
+      </tr>
+
+    </thead>
+
+    <tbody>
+
+      <tr *ngFor="let student of students">
+
+        <td>{{student.id}}</td>
+        <td>{{student.name}}</td>
+        <td>{{student.age}}</td>
+        <td>{{student.email}}</td>
+        <td>{{student.phoneNumber}}</td>
+
+        <td>
+
+          <button
+            class="edit-btn"
+            [routerLink]="['/students/edit', student.id]"
+          >
+            Edit
+          </button>
+
+          <button
+            class="delete-btn"
+            (click)="deleteStudent(student.id)"
+          >
+            Delete
+          </button>
+
+        </td>
+
+      </tr>
+
+    </tbody>
+
+  </table>
+
+</div>
